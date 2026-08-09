@@ -164,6 +164,14 @@ mcp-risk verify npm:example-mcp@1.2.3 --json
 
 Verification JSON follows the versioned [verification report schema](docs/verification-report.md), including immutable artifact identity, digest, scanner version, timestamp, policy status, score, and deterministically ordered findings.
 
+Enforce organizational rules with a [verification policy](docs/verification-policy.md):
+
+```bash
+mcp-risk verify npm:example-mcp@1.2.3 --policy verification-policy.json
+```
+
+Policies approve packages, publishers, repositories, and hosts, require pinned commits, block install scripts and findings above a severity, and support dated suppressions. Policy violations appear in the report and exit with code `4`. An example is in [`examples/verification-policy.json`](examples/verification-policy.json).
+
 SARIF output for GitHub Code Scanning:
 
 ```bash
