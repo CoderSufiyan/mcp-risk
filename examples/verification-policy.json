@@ -1,0 +1,23 @@
+{
+  "name": "strict",
+  "version": 1,
+  "allow": {
+    "packages": ["@trusted/*"],
+    "publishers": ["trusted-maintainer"],
+    "repositories": ["trusted-org/*"],
+    "hosts": ["registry.npmjs.org", "github.com", "api.github.com"]
+  },
+  "requirePinned": true,
+  "block": {
+    "installScripts": true,
+    "severity": "high"
+  },
+  "suppressions": [
+    {
+      "ruleId": "npm-install-script",
+      "location": "package:@trusted/example.scripts.postinstall",
+      "reason": "Reviewed by the security team on 2026-08-01.",
+      "expiresAt": "2026-09-01T00:00:00Z"
+    }
+  ]
+}

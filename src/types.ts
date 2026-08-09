@@ -218,6 +218,30 @@ export type GitHubVerificationReport = VerificationReportBase & {
 
 export type VerificationReport = NpmVerificationReport | GitHubVerificationReport
 
+export type VerificationPolicySuppression = {
+  ruleId?: string
+  location?: string
+  reason: string
+  expiresAt?: string
+}
+
+export type VerificationPolicy = {
+  version?: number
+  name?: string
+  allow?: {
+    packages?: string[]
+    publishers?: string[]
+    repositories?: string[]
+    hosts?: string[]
+  }
+  requirePinned?: boolean
+  block?: {
+    installScripts?: boolean
+    severity?: Severity
+  }
+  suppressions?: VerificationPolicySuppression[]
+}
+
 export type RiskPolicyAllowEntry = {
   server?: string
   finding?: string
